@@ -1,0 +1,28 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "target": "ES2022",
+    "module": "commonjs",   
+    "moduleResolution": "node",     // to allow using Node JS API types (like process, fs etc) in TS
+    "types": [ "node" ],    // to allow using Node JS API types (like process, fs etc) in TS
+
+    // Other Outputs
+    "sourceMap": true,          // to generate source map files for debugging in dev
+    "declaration": false,       // to not generate .d.ts files as no consumers of the library
+    "declarationMap": false,    // to not generate .d.ts.map files as no consumers of the library
+
+    // Strictness & convenience Options
+    "strict": true,
+    "esModuleInterop": true,                      //to allow default imports from CommonJS modules
+    "resolveJsonModule": true,            // to allow importing JSON files (like facilities.json) directly in TS
+    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": false,            // disabled to keep code simple (strict mode is enough for this project)
+    "exactOptionalPropertyTypes": false,           // disabled to keep code simple (strict mode is enough for this project) and keep the code simple and readable
+  }
+}

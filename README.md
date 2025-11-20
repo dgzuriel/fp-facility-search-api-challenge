@@ -101,3 +101,24 @@ The TypeScript code is compiled to `dist/`, then executed via:
 ```bash
     npm start
 ```
+
+### Environment Variables
+
+This project uses environment variables managed via [`dotenv`](https://www.npmjs.com/package/dotenv).
+
+To configure the environment for local development:
+
+1. Create a `.env` file by copying the example file:
+
+   cp .env.example .env
+
+2. Adjust values if needed.
+
+The only required variable at this stage is:
+
+```dotenv
+PORT=3000
+```
+
+The `.env` file is **not committed** to version control.  
+A `.env.example` file is included to document which variables are required.

@@ -10,7 +10,7 @@
     "target": "ES2022",
     "module": "commonjs",   
     "moduleResolution": "node",     // to allow using Node JS API types (like process, fs etc) in TS
-    "types": [ "node" ],    // to allow using Node JS API types (like process, fs etc) in TS
+    "types": [ "node", "jest", "supertest" ],    // to allow using Jest and SuperTest types in TS
 
     // Other Outputs
     "sourceMap": true,          // to generate source map files for debugging in dev
@@ -24,5 +24,8 @@
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": false,            // disabled to keep code simple (strict mode is enough for this project)
     "exactOptionalPropertyTypes": false,           // disabled to keep code simple (strict mode is enough for this project) and keep the code simple and readable
-  }
+  },
+
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

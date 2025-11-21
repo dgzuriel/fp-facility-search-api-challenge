@@ -8,3 +8,8 @@ export type Facility = {
   };
   facilities: string[];
 };
+
+export type FacilityInfoForSearchByName = Pick<
+  Facility,
+  "id" | "name" | "address" | "location"
+>;

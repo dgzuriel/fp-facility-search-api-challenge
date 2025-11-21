@@ -2,57 +2,30 @@
 
 ## Overview
 
-A RESTful API (built in TypeScript + Node.js) for searching and retrieving fitness facility information.  
-This project is part of a coding challenge and is built with a strong focus on:
-
-- Clean architecture
-- Production-ready design
-- Testability
-- Simplicity and clarity in code structure
-- Senior-level engineering practices
-
-> **Note:** This README reflects the current stage of the project (initial setup).  
-> API endpoints will be added and documented as they are implemented.
+A small RESTful API (Node.js + TypeScript + Express) for searching and retrieving fitness facility information.
 
 ---
 
 ## Tech Stack
 
-- **Node.js (LTS)**
-- **TypeScript**
-- Tooling:
-  - `ts-node-dev` for local development with auto-reload
-  - `tsc` for compilation
-  - `@types/node` for Node type definitions
-
-(Express will be added in the next development stage)
-
----
-
-## Current Project Structure
-
-```text
-facility-search-api/
-  ├── package.json
-  ├── tsconfig.json
-  ├── .gitignore
-  ├── README.md
-  ├── src/
-  │   ├── assets/
-  │   │   ├── auth.ts
-  │   │   └── facilities.json
-  │   └── (application code will be added here)
-  └── dist/              # Compiled output (ignored by git)
-```
-
-At this stage:
-
-- `src/assets/` contains challenge-provided data and utilities.
-- Application source files (`app.ts`, `server.ts`, routes, controllers, etc.) will be introduced in subsequent steps.
+- **Runtime:** Node.js (LTS)
+- **Language:** TypeScript (ES2022, CommonJS)
+- **Framework:** Express
+- **Testing:** Jest, ts-jest, Supertest
+- **Utilities:** dotenv
 
 ---
 
 ## Scripts
+
+### Prerequisites
+
+- Node.js LTS (e.g. 18+)
+- npm (or your preferred package manager)
+
+### Installation
+
+From the project root:
 
 ### Install dependencies
 
@@ -110,7 +83,9 @@ To configure the environment for local development:
 
 1. Create a `.env` file by copying the example file:
 
+```bash
    cp .env.example .env
+```
 
 2. Adjust values if needed.
 
@@ -122,3 +97,118 @@ PORT=3000
 
 The `.env` file is **not committed** to version control.  
 A `.env.example` file is included to document which variables are required.
+
+---
+
+## Testing
+
+This project includes both unit and integration tests.
+
+Run the full test suite:
+
+```bash
+npm test
+```
+
+### What is covered?
+
+- Unit tests
+
+  - facilitiesService (search + lookup logic)
+
+  - authMiddleware (authentication flow + edge cases)
+
+- Integration tests (Supertest)
+
+  - /health
+
+  - /facilities?query=… (with auth + validation)
+
+  - /facilities/:id (with auth + error cases)
+
+Tests can be found under:
+
+tests/
+unit/
+integration/
+
+---
+
+## API Overview
+
+This API exposes two authenticated endpoints for searching and retrieving fitness facilities.
+
+All facility endpoints require the header:
+
+```makefile
+   Authorization: Bearer <token>
+```
+
+A mock `verifyToken()` implementation is used (provided in `src/assets/auth.ts`).
+
+The `/health` endpoint is public.
+
+---
+
+## Endpoints
+
+### GET /health
+
+Simple health check.
+Returns:
+
+```json
+{ "status": "ok" }
+```
+
+---
+
+### GET /facilities?query=<string>
+
+Search facilities by name.  
+Returns a list of facility summaries (no amenities array).
+
+**Query params:**
+
+- `query` – required, minimum 2 characters
+
+**Responses:**
+
+- `200 OK` – array of matching facilities
+- `400 Bad Request` – missing or too-short query
+- `401 Unauthorized` – invalid/missing token
+
+---
+
+### GET /facilities/:id
+
+Returns full facility details by ID.
+
+**Responses:**
+
+- `200 OK` – facility object
+- `400 Bad Request` – missing/invalid ID
+- `404 Not Found` – facility not found
+- `401 Unauthorized` – invalid/missing token
+
+---
+
+## Project Structure
+
+```text
+src/
+  app.ts
+  server.ts
+  routes/
+  controllers/
+  services/
+  middlewares/
+  utils/
+  types/
+  assets/
+tests/
+  unit/
+  integration/
+```
+
+This structure separates routing, business logic, middleware, and tests for clarity and maintainability.

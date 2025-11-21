@@ -15,8 +15,8 @@ export const searchFacilitiesByNameController = (
     return sendError(res, 400, "Name query is required");
   }
 
-  if (nameQuery.length < 1) {
-    return sendError(res, 400, "Name query must be at least 1 character long");
+  if (nameQuery.length < 2) {
+    return sendError(res, 400, "Name query must be at least 2 characters long");
   }
 
   //TODO: auth check

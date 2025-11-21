@@ -3,11 +3,12 @@ import {
   getFacilityByIdController,
   searchFacilitiesByNameController,
 } from "../controllers/facilitiesController";
+import { authMiddleware } from "../middlewares/authMiddleware";
 
 const facilitiesRoutes = express.Router();
 
-facilitiesRoutes.get("/", searchFacilitiesByNameController);
+facilitiesRoutes.get("/", authMiddleware, searchFacilitiesByNameController);
 
-facilitiesRoutes.get("/:id", getFacilityByIdController);
+facilitiesRoutes.get("/:id", authMiddleware, getFacilityByIdController);
 
 export default facilitiesRoutes;

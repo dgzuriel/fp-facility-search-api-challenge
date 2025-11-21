@@ -3,7 +3,7 @@ import {
   getFacilityById,
 } from "../services/facilitiesService";
 import { Request, Response } from "express";
-import { Facility, FacilityInfoForSearchByName } from "../types/facility";
+import { FacilityInfoForSearchByName } from "../types/facility";
 import { sendError } from "../utils/responseHelpers";
 
 export const searchFacilitiesByNameController = (
@@ -18,8 +18,6 @@ export const searchFacilitiesByNameController = (
   if (nameQuery.length < 2) {
     return sendError(res, 400, "Name query must be at least 2 characters long");
   }
-
-  //TODO: auth check
 
   const results: FacilityInfoForSearchByName[] = searchFacilitiesByName(
     nameQuery
@@ -38,8 +36,6 @@ export const getFacilityByIdController = (req: Request, res: Response) => {
   if (!id?.trim()) {
     return sendError(res, 400, "ID is required");
   }
-
-  //TODO: auth check
 
   const facility = getFacilityById(id);
   if (!facility) {

@@ -1,11 +1,61 @@
 // tests/integration/facilities.test.ts
 import request from "supertest";
 import app from "../../src/app";
+import { login } from "../../src/assets/auth";
+
+let validToken: string;
+
+beforeAll(async () => {
+  const { token } = await login("test@example.com", "password");
+  validToken = token;
+});
+
+describe("Auth middleware for /facilities (integration)", () => {
+  it("returns 401 when Authorization header is missing", async () => {
+    const response = await request(app)
+      .get("/facilities")
+      .query({ query: "City" });
+
+    expect(response.status).toBe(401);
+    expect(typeof response.body.error).toBe("string");
+  });
+
+  it("returns 401 when Authorization header has invalid format", async () => {
+    const response = await request(app)
+      .get("/facilities")
+      .set("Authorization", "Token some-token")
+      .query({ query: "City" });
+
+    expect(response.status).toBe(401);
+    expect(typeof response.body.error).toBe("string");
+  });
+
+  it("returns 401 when token is invalid", async () => {
+    const response = await request(app)
+      .get("/facilities")
+      .set("Authorization", "Bearer invalid.token.here")
+      .query({ query: "City" });
+
+    expect(response.status).toBe(401);
+    expect(typeof response.body.error).toBe("string");
+  });
+
+  it("allows access with a valid token", async () => {
+    const response = await request(app)
+      .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`)
+      .query({ query: "City" });
+
+    expect(response.status).toBe(200);
+    expect(Array.isArray(response.body)).toBe(true);
+  });
+});
 
 describe("GET /facilities", () => {
   it("returns facilities matching a valid query", async () => {
     const response = await request(app)
       .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`)
       .query({ query: "City" });
 
     expect(response.status).toBe(200);
@@ -20,7 +70,9 @@ describe("GET /facilities", () => {
   });
 
   it("returns 400 when query parameter is missing", async () => {
-    const response = await request(app).get("/facilities");
+    const response = await request(app)
+      .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`);
 
     expect(response.status).toBe(400);
     expect(typeof response.body.error).toBe("string");
@@ -29,7 +81,8 @@ describe("GET /facilities", () => {
   it("returns 400 when query is too short", async () => {
     const response = await request(app)
       .get("/facilities")
-      .query({ query: "a" }); // less than 2 chars
+      .set("Authorization", `Bearer ${validToken}`)
+      .query({ query: "a" }); // less than 2 chars, per your controller
 
     expect(response.status).toBe(400);
     expect(typeof response.body.error).toBe("string");
@@ -38,6 +91,7 @@ describe("GET /facilities", () => {
   it("returns 200 with an empty array when no facilities match", async () => {
     const response = await request(app)
       .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`)
       .query({ query: "NoSuchFacilityName" });
 
     expect(response.status).toBe(200);
@@ -48,6 +102,7 @@ describe("GET /facilities", () => {
   it("performs a case-insensitive search", async () => {
     const response = await request(app)
       .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`)
       .query({ query: "city fitness central" });
 
     expect(response.status).toBe(200);
@@ -62,6 +117,7 @@ describe("GET /facilities", () => {
   it("does not return the full facilities array in search results", async () => {
     const response = await request(app)
       .get("/facilities")
+      .set("Authorization", `Bearer ${validToken}`)
       .query({ query: "City" });
 
     expect(response.status).toBe(200);
@@ -70,8 +126,7 @@ describe("GET /facilities", () => {
 
     const first = response.body[0];
 
-    // Ensures search results only return summary info
-    expect(first).not.toHaveProperty("facilities"); // amenities array
+    expect(first).not.toHaveProperty("facilities");
     expect(first).toHaveProperty("id");
     expect(first).toHaveProperty("name");
     expect(first).toHaveProperty("address");
@@ -81,7 +136,9 @@ describe("GET /facilities", () => {
 
 describe("GET /facilities/:id", () => {
   it("returns facility details for a valid id", async () => {
-    const response = await request(app).get("/facilities/facility-001");
+    const response = await request(app)
+      .get("/facilities/facility-001")
+      .set("Authorization", `Bearer ${validToken}`);
 
     expect(response.status).toBe(200);
 
@@ -101,7 +158,9 @@ describe("GET /facilities/:id", () => {
   });
 
   it("returns 404 when facility does not exist", async () => {
-    const response = await request(app).get("/facilities/non-existent-id");
+    const response = await request(app)
+      .get("/facilities/non-existent-id")
+      .set("Authorization", `Bearer ${validToken}`);
 
     expect(response.status).toBe(404);
     expect(typeof response.body.error).toBe("string");

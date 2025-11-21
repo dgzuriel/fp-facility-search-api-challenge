@@ -26,6 +26,6 @@
     "exactOptionalPropertyTypes": false,           // disabled to keep code simple (strict mode is enough for this project) and keep the code simple and readable
   },
 
-  "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"],
 }

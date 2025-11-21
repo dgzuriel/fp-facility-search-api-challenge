@@ -1,8 +1,8 @@
 import {
   getFacilityById,
   searchFacilitiesByName,
-} from "../../src/services/facilitiesService";
-import { Facility } from "../../src/types/facility";
+} from "../../../src/services/facilitiesService";
+import { Facility } from "../../../src/types/facility";
 
 describe("facilitiesService", () => {
   describe("getFacilityById", () => {
@@ -28,7 +28,7 @@ describe("facilitiesService", () => {
       expect(Array.isArray(results)).toBe(true);
       expect(results.length).toBeGreaterThan(0);
 
-      const match = results.find((f) => f.id === "facility-001");
+      const match = results.find((f: Facility) => f.id === "facility-001");
 
       expect(match).toBeDefined();
       expect(match?.name).toBe("City Fitness Central");
@@ -37,7 +37,7 @@ describe("facilitiesService", () => {
     it("performs a case-insensitive search", () => {
       const results = searchFacilitiesByName("city fitness central");
 
-      const match = results.find((f) => f.id === "facility-001");
+      const match = results.find((f: Facility) => f.id === "facility-001");
 
       expect(match).toBeDefined();
       expect(match?.name).toBe("City Fitness Central");

@@ -14,9 +14,15 @@ export const getFacilityById = (id: string): Facility | undefined => {
 };
 
 export const searchFacilitiesByName = (nameQuery: string): Facility[] => {
-  const normalizedNameQuery = nameQuery.toLowerCase();
+  const normalisedNameQuery = nameQuery.toLowerCase().trim();
+
+  // if the query is empty, return an empty array.
+  // this is to prevent a bug where an empty string would return all facilities
+  if (!normalisedNameQuery.length) {
+    return [];
+  }
 
   return facilities.filter((facility: Facility) =>
-    facility.name.toLowerCase().includes(normalizedNameQuery)
+    facility.name.toLowerCase().includes(normalisedNameQuery)
   );
 };
